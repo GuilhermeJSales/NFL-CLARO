@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de E-mail NFL - Claro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="brand-mark">Claro</span>
+      <strong>Gerador NFL</strong>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="clearBtn" type="button">Limpar</button>
+      <button class="btn ghost" id="saveJsonBtn" type="button">Salvar JSON</button>
+      <button class="btn ghost" id="loadJsonBtn" type="button">Carregar JSON</button>
+      <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor" aria-label="Edição da rodada">
+      <div class="panel">
+        <div class="field-row">
+          <label>
+            Número da semana
+            <input id="weekNumber" type="number" min="1" max="18" value="12">
+          </label>
+          <label class="wide">
+            Base pública das imagens
+            <input id="publicBase" type="url" placeholder="https://seudominio.com/nfl/images/">
+          </label>
+        </div>
+      </div>
+
+      <div id="daysContainer"></div>
+      <button class="btn primary add-day" id="addDayBtn" type="button">+ Adicionar dia</button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div class="export-actions">
+        <button class="btn primary" id="generateBtn" type="button">Gerar e-mail</button>
+        <button class="btn" id="copyBtn" type="button">Copiar HTML</button>
+        <button class="btn danger" id="downloadBtn" type="button">Baixar HTML</button>
+      </div>
+    </section>
+
+    <section class="preview" aria-label="Pré-visualização do e-mail">
+      <div class="preview-header">
+        <strong>Pré-visualização</strong>
+        <span>600 px</span>
+      </div>
+      <div class="preview-scroll">
+        <iframe id="previewFrame" title="Pré-visualização do e-mail NFL"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
