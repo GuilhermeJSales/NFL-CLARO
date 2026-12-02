@@ -45,4 +45,4 @@ Exemplo:
 https://cdn.seudominio.com/nfl/images/
 ```
 
-O arquivo [index.html](index.html) continua sendo o modelo original do e-mail. A aplicacao trabalha sobre uma copia em [templates/email-template.html](templates/email-template.html).
+A pagina inicial encaminha para o gerador. O modelo original do e-mail foi preservado em [templates/email-template.html](templates/email-template.html).
