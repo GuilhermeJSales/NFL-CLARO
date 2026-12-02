@@ -17,6 +17,16 @@ const CHANNEL_MAP = {
   "GE TV":"getv.png","Netflix":"netflix.png","Prime Video":"prime.png","SporTV 2":"sportv2.png"
 };
 
+const CHANNEL_SIZES = {
+  "Claro tv+":{width:115,height:32,compactWidth:64,compactHeight:18},
+  "Disney+":{width:53,height:26,compactWidth:34,compactHeight:17},
+  "ESPN 2":{width:70,height:14,compactWidth:38,compactHeight:8},
+  "GE TV":{width:30,height:28,compactWidth:24,compactHeight:23},
+  "Netflix":{width:122,height:33,compactWidth:68,compactHeight:18},
+  "Prime Video":{width:140,height:53,compactWidth:70,compactHeight:26},
+  "SporTV 2":{width:121,height:33,compactWidth:67,compactHeight:18}
+};
+
 const state = { week:12, publicBase:"", days:[
   {name:"QUARTA", date:"25", month:"NOV", matches:[{home:"",away:"",time:"",channels:[""]}]}
 ] };
@@ -119,16 +129,19 @@ function imageTag(file,alt,className,width,height,publicMode=false) {
 
 function channelHtml(match,publicMode=false) {
   if(match.channels.length===1) {
-    const name=match.channels[0], file=CHANNEL_MAP[name];
-    return imageTag(file,name,"channel-logo",match.channels.length===1?121:70,33,publicMode);
+    const name=match.channels[0];
+    const size=CHANNEL_SIZES[name];
+    return imageTag(CHANNEL_MAP[name],name,"channel-logo",size.width,size.height,publicMode);
   }
   const cells=match.channels.map((name,index)=>{
-    const file=CHANNEL_MAP[name];
-    return `<td width="${index===0?'56%':'44%'}" align="${index===0?'right':'left'}">
-      ${imageTag(file,name,"channel-logo",index===0?70:53,index===0?14:26,publicMode)}
-    </td>`;
+    const size=CHANNEL_SIZES[name];
+    const image=imageTag(CHANNEL_MAP[name],name,"channel-logo",size.compactWidth,size.compactHeight,publicMode);
+    const separator=index>0
+      ? `<td align="center" style="padding: 0 5px; font-size: 15px; font-weight: bold; color: #ffffff">/</td>`
+      : "";
+    return `${separator}<td align="center">${image}</td>`;
   }).join("");
-  return `<table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>${cells}</tr></table>`;
+  return `<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>${cells}</tr></table>`;
 }
 
 function gameRows(publicMode=false) {
