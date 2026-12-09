@@ -8,11 +8,19 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
+    <div class="brand">
       <span class="brand-mark">Claro</span>
-      <strong>Gerador NFL</strong>
+      <div class="brand-text">
+        <strong>Gerador de E-mail NFL</strong>
+        <span>Grade semanal de transmissões</span>
+      </div>
     </div>
     <div class="top-actions">
+      <button class="btn help-trigger" id="helpBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">?</span>
+        Como usar
+      </button>
+      <span class="action-divider" aria-hidden="true"></span>
       <button class="btn ghost" id="clearBtn" type="button">Limpar</button>
       <button class="btn ghost" id="saveJsonBtn" type="button">Salvar JSON</button>
       <button class="btn ghost" id="loadJsonBtn" type="button">Carregar JSON</button>
@@ -22,40 +30,111 @@
 
   <main class="workspace">
     <section class="editor" aria-label="Edição da rodada">
-      <div class="panel">
+      <div class="panel config-panel">
+        <div class="panel-header">
+          <h2>Configurações da rodada</h2>
+          <span class="panel-badge">Modelo 600 px</span>
+        </div>
         <div class="field-row">
           <label>
             Número da semana
             <input id="weekNumber" type="number" min="1" max="18" value="12">
           </label>
           <label class="wide">
-            Base pública das imagens
+            Base pública das imagens <small class="field-opt">(opcional)</small>
             <input id="publicBase" type="url" placeholder="https://seudominio.com/nfl/images/">
+            <span class="field-hint">Se deixar em branco, substitua os caminhos <code>images/</code> no HTML após baixar.</span>
           </label>
         </div>
       </div>
 
       <div id="daysContainer"></div>
-      <button class="btn primary add-day" id="addDayBtn" type="button">+ Adicionar dia</button>
+      <button class="btn add-day" id="addDayBtn" type="button">+ Adicionar dia da rodada</button>
 
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-      <div class="export-actions">
-        <button class="btn primary" id="generateBtn" type="button">Gerar e-mail</button>
-        <button class="btn" id="copyBtn" type="button">Copiar HTML</button>
-        <button class="btn danger" id="downloadBtn" type="button">Baixar HTML</button>
+      <div class="export-dock">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div class="export-actions">
+          <button class="btn primary" id="generateBtn" type="button">Gerar e-mail</button>
+          <button class="btn" id="copyBtn" type="button">Copiar HTML</button>
+          <button class="btn danger" id="downloadBtn" type="button">Baixar HTML</button>
+        </div>
       </div>
     </section>
 
     <section class="preview" aria-label="Pré-visualização do e-mail">
       <div class="preview-header">
-        <strong>Pré-visualização</strong>
-        <span>600 px</span>
+        <div class="preview-title">
+          <strong>Pré-visualização</strong>
+          <span id="vmlHeightHint" class="vml-badge" title="Altura aproximada do bloco de conteúdo para referência do hack VML no Outlook Classic">VML: —</span>
+        </div>
+        <div class="viewport-switch" role="group" aria-label="Tamanho da pré-visualização">
+          <button class="vp-btn is-active" id="viewDesktopBtn" type="button">Desktop · 600 px</button>
+          <button class="vp-btn" id="viewMobileBtn" type="button">Mobile · 375 px</button>
+        </div>
       </div>
       <div class="preview-scroll">
-        <iframe id="previewFrame" title="Pré-visualização do e-mail NFL"></iframe>
+        <div class="preview-stage">
+          <iframe id="previewFrame" title="Pré-visualização do e-mail NFL"></iframe>
+        </div>
       </div>
     </section>
   </main>
+
+  <div id="helpModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Guia rápido</span>
+          <h2 id="helpModalTitle">Como usar o Gerador de E-mail NFL</h2>
+        </div>
+        <button id="closeHelpBtn" class="modal-close" type="button" aria-label="Fechar janela">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <ol class="guide-steps">
+          <li>
+            <strong>Configure a semana</strong>
+            <p>Informe o <b>Número da semana</b> (ex.: Semana 12). Se já tiver uma URL pública onde as imagens estão hospedadas, preencha a <b>Base pública das imagens</b> terminando com <code>/</code>.</p>
+          </li>
+          <li>
+            <strong>Monte os dias e partidas</strong>
+            <p>Adicione os dias da rodada (dia da semana, data e mês) e preencha cada jogo com mandante, visitante, horário e os canais de transmissão. Você pode marcar quantos canais precisar — os logos se organizam automaticamente em grade para não quebrar.</p>
+          </li>
+          <li>
+            <strong>Salve ou reaproveite rodadas</strong>
+            <p>Use <b>Salvar JSON</b> para guardar a configuração da semana e <b>Carregar JSON</b> para editar uma rodada anterior. Confira o resultado nos modos <b>Desktop (600 px)</b> e <b>Mobile (375 px)</b>.</p>
+          </li>
+        </ol>
+
+        <div class="rules-box">
+          <h3>Regras obrigatórias ao baixar o HTML</h3>
+
+          <div class="rule-item">
+            <span class="rule-num">1</span>
+            <div>
+              <strong>Substituir os links das imagens com Replace</strong>
+              <p>Se você não preencheu a base pública antes de exportar, abra o HTML baixado no editor de código e faça um <b>Localizar e Substituir (Ctrl + H)</b> trocando <code>images/</code> pelos links públicos reais onde as imagens estão hospedadas (atenção para ocorrências em <code>src="images/..."</code>, <code>background="images/..."</code> e <code>url('images/...')</code>).</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <span class="rule-num">2</span>
+            <div>
+              <strong>Alterar o <code>height</code> do hack VML para o Outlook Classic</strong>
+              <p>Como a quantidade de dias e jogos muda toda semana, a altura da área de conteúdo também muda. No HTML baixado, localize o bloco condicional do Outlook Classic:</p>
+              <pre class="code-snippet"><code>&lt;!--[if gte mso 9]&gt;
+  &lt;v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:1273px;"&gt;</code></pre>
+              <p>Altere o valor de <code>height:1273px;</code> para a altura real do conteúdo da semana (use o indicador <b>VML</b> no topo da pré-visualização como ponto de partida e valide no Outlook Classic).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="confirmHelpBtn" class="btn primary" type="button">Entendi, começar</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
