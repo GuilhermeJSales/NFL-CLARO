@@ -571,16 +571,17 @@ async function generate(showStatus = true) {
     const localHtml = buildFromTemplate(template, false);
     const measuredHeight = await measureVmlHeight(localHtml);
     if (seq !== genSeq || measuredHeight === null) return null;
+    const vmlHeight = measuredHeight + 30;
 
-    lastVmlHeight = measuredHeight;
-    generatedHtml = applyVmlHeight(rawPublicHtml, measuredHeight);
-    packageHtml = applyVmlHeight(localHtml, measuredHeight);
+    lastVmlHeight = vmlHeight;
+    generatedHtml = applyVmlHeight(rawPublicHtml, vmlHeight);
+    packageHtml = applyVmlHeight(localHtml, vmlHeight);
 
     const baseHref = location.href.replace(/generator\/(index\.html)?(\?.*)?(#.*)?$/, "");
     const preview = packageHtml.replace("<head>", `<head><base href="${baseHref}">`);
     previewFrame.srcdoc = preview;
 
-    vmlHeightHint.textContent = `VML: ${measuredHeight} px (auto)`;
+    vmlHeightHint.textContent = `VML: ${vmlHeight} px (auto)`;
     statusEl.className = "status success";
     statusEl.textContent = showStatus ? "E-mail gerado com sucesso." : "";
     return generatedHtml;

@@ -132,7 +132,7 @@
             <span class="rule-num">2</span>
             <div>
               <strong><code>height</code> do hack VML atualizado automaticamente</strong>
-              <p>O gerador mede a altura real da área de conteúdo em 600 px e já injeta automaticamente o valor correto de <code>height</code> no bloco <code>&lt;v:rect&gt;</code> do Outlook Classic:</p>
+              <p>O gerador mede a altura real da área de conteúdo em 600 px, soma 30 px de folga e injeta esse valor automaticamente em <code>height</code> no bloco <code>&lt;v:rect&gt;</code> do Outlook Classic:</p>
               <pre class="code-snippet"><code>&lt;!--[if gte mso 9]&gt;
   &lt;v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:...px;"&gt;</code></pre>
               <p>Você pode acompanhar o valor aplicado no selo <b>VML</b> no topo da pré-visualização.</p>
