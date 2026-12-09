@@ -273,7 +273,8 @@ label {
 }
 
 input,
-select {
+select,
+textarea {
   width: 100%;
   min-height: 40px;
   border: 1px solid var(--line-strong);
@@ -282,14 +283,57 @@ select {
   color: var(--text);
   padding: 8px 11px;
   font-size: 13.5px;
+  font-family: inherit;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+textarea {
+  resize: vertical;
+  min-height: 64px;
+  line-height: 1.4;
+}
+
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--red);
   box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.24);
+}
+
+.title-config {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title-toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.title-toggle input[type="checkbox"] {
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  accent-color: var(--red);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.custom-title-wrap[hidden] {
+  display: none;
 }
 
 /* Day card */

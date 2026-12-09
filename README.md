@@ -32,17 +32,9 @@ http://localhost:3000/generator/
 
 ## Publicar o HTML
 
-1. Selecione o numero da semana e cadastre os dias.
+1. Selecione o numero da semana (ou ative o titulo personalizado, ex.: Playoffs) e cadastre os dias.
 2. Adicione as partidas, os times, os horarios e os canais.
 3. Use **Gerar e-mail** para atualizar a previa.
-4. Use **Baixar HTML** ou **Copiar HTML** para exportar.
-
-Para o disparo por e-mail, coloque as imagens do projeto em um servidor publico e informe a URL da pasta no campo **Base publica das imagens**. A URL deve terminar com `/`.
-
-Exemplo:
-
-```text
-https://cdn.seudominio.com/nfl/images/
-```
+4. Use **Copiar HTML** para copiar o e-mail com os links publicos (por padrao `https://guilhermejsales.github.io/NFL-CLARO/images/`, alteravel no campo **Base publica das imagens**) ou **Baixar pacote (.zip)** para baixar uma pasta com `index.html` e `images/`.
 
 A pagina inicial encaminha para o gerador. O modelo original do e-mail foi preservado em [templates/email-template.html](templates/email-template.html).

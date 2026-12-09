@@ -41,9 +41,20 @@
             <input id="weekNumber" type="number" min="1" max="18" value="12">
           </label>
           <label class="wide">
-            Base pública das imagens <small class="field-opt">(opcional)</small>
-            <input id="publicBase" type="url" placeholder="https://seudominio.com/nfl/images/">
-            <span class="field-hint">Se deixar em branco, substitua os caminhos <code>images/</code> no HTML após baixar.</span>
+            Base pública das imagens
+            <input id="publicBase" type="url" value="https://guilhermejsales.github.io/NFL-CLARO/images/" placeholder="https://guilhermejsales.github.io/NFL-CLARO/images/">
+            <span class="field-hint">Padrão: <code>https://guilhermejsales.github.io/NFL-CLARO/images/</code> (usada ao copiar o HTML; no pacote baixado os caminhos ficam em <code>images/</code>).</span>
+          </label>
+        </div>
+        <div class="title-config">
+          <label class="title-toggle">
+            <input id="useCustomTitle" type="checkbox">
+            <span>Personalizar título completo do e-mail <small class="field-opt">(ex.: Playoffs)</small></span>
+          </label>
+          <label id="customTitleWrap" class="custom-title-wrap" hidden>
+            Texto do título no e-mail
+            <textarea id="customTitle" rows="2" placeholder="Ex.: Veja onde serão transmitidos os Playoffs da NFL na Claro tv+"></textarea>
+            <span class="field-hint">Pressione Enter se quiser quebrar o título em mais de uma linha.</span>
           </label>
         </div>
       </div>
@@ -56,7 +67,7 @@
         <div class="export-actions">
           <button class="btn primary" id="generateBtn" type="button">Gerar e-mail</button>
           <button class="btn" id="copyBtn" type="button">Copiar HTML</button>
-          <button class="btn danger" id="downloadBtn" type="button">Baixar HTML</button>
+          <button class="btn danger" id="downloadBtn" type="button">Baixar pacote (.zip)</button>
         </div>
       </div>
     </section>
@@ -65,7 +76,7 @@
       <div class="preview-header">
         <div class="preview-title">
           <strong>Pré-visualização</strong>
-          <span id="vmlHeightHint" class="vml-badge" title="Altura aproximada do bloco de conteúdo para referência do hack VML no Outlook Classic">VML: —</span>
+          <span id="vmlHeightHint" class="vml-badge" title="Altura do bloco de conteúdo calculada e aplicada automaticamente no hack VML do Outlook Classic">VML: —</span>
         </div>
         <div class="viewport-switch" role="group" aria-label="Tamanho da pré-visualização">
           <button class="vp-btn is-active" id="viewDesktopBtn" type="button">Desktop · 600 px</button>
@@ -93,8 +104,8 @@
       <div class="modal-body">
         <ol class="guide-steps">
           <li>
-            <strong>Configure a semana</strong>
-            <p>Informe o <b>Número da semana</b> (ex.: Semana 12). Se já tiver uma URL pública onde as imagens estão hospedadas, preencha a <b>Base pública das imagens</b> terminando com <code>/</code>.</p>
+            <strong>Configure o título e a semana</strong>
+            <p>Informe o <b>Número da semana</b> (ex.: Semana 12) ou marque <b>Personalizar título completo do e-mail</b> para escrever um título livre (como nos Playoffs). A <b>Base pública das imagens</b> já vem preenchida com o link padrão e pode ser alterada se precisar.</p>
           </li>
           <li>
             <strong>Monte os dias e partidas</strong>
@@ -107,24 +118,24 @@
         </ol>
 
         <div class="rules-box">
-          <h3>Regras obrigatórias ao baixar o HTML</h3>
+          <h3>Detalhes importantes ao exportar</h3>
 
           <div class="rule-item">
             <span class="rule-num">1</span>
             <div>
-              <strong>Substituir os links das imagens com Replace</strong>
-              <p>Se você não preencheu a base pública antes de exportar, abra o HTML baixado no editor de código e faça um <b>Localizar e Substituir (Ctrl + H)</b> trocando <code>images/</code> pelos links públicos reais onde as imagens estão hospedadas (atenção para ocorrências em <code>src="images/..."</code>, <code>background="images/..."</code> e <code>url('images/...')</code>).</p>
+              <strong>Copiar HTML vs. Baixar pacote (.zip)</strong>
+              <p><b>Copiar HTML</b> copia o código pronto para disparo usando a URL configurada em <b>Base pública das imagens</b>. Já <b>Baixar pacote (.zip)</b> gera uma pasta contendo <code>index.html</code> + a pasta <code>images/</code> apenas com os logos usados na rodada, já referenciados como <code>images/...</code> (sem precisar de Replace).</p>
             </div>
           </div>
 
           <div class="rule-item">
             <span class="rule-num">2</span>
             <div>
-              <strong>Alterar o <code>height</code> do hack VML para o Outlook Classic</strong>
-              <p>Como a quantidade de dias e jogos muda toda semana, a altura da área de conteúdo também muda. No HTML baixado, localize o bloco condicional do Outlook Classic:</p>
+              <strong><code>height</code> do hack VML atualizado automaticamente</strong>
+              <p>O gerador mede a altura real da área de conteúdo em 600 px e já injeta automaticamente o valor correto de <code>height</code> no bloco <code>&lt;v:rect&gt;</code> do Outlook Classic:</p>
               <pre class="code-snippet"><code>&lt;!--[if gte mso 9]&gt;
-  &lt;v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:1273px;"&gt;</code></pre>
-              <p>Altere o valor de <code>height:1273px;</code> para a altura real do conteúdo da semana (use o indicador <b>VML</b> no topo da pré-visualização como ponto de partida e valide no Outlook Classic).</p>
+  &lt;v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:...px;"&gt;</code></pre>
+              <p>Você pode acompanhar o valor aplicado no selo <b>VML</b> no topo da pré-visualização.</p>
             </div>
           </div>
         </div>

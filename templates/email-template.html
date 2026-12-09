@@ -711,19 +711,39 @@
         .match-channel {
           width: 33% !important;
           padding-left: 2px !important;
-          padding-right: 2px !important;
+          padding-right: 6px !important;
           padding-top: 10px !important;
           padding-bottom: 10px !important;
         }
-        .team-logo,
-        .channel-logo {
+        .team-logo {
           width: 100% !important;
           height: auto !important;
         }
+        .channel-logo {
+          max-width: 84px !important;
+          height: auto !important;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .channel-pair,
+        .channel-pair tbody,
+        .channel-pair tr,
+        .channel-pair-cell,
+        .channel-grid,
+        .channel-grid tbody,
+        .channel-grid tr,
+        .channel-grid-cell {
+          display: block !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          text-align: center !important;
+        }
+        .channel-pair-cell,
+        .channel-grid-cell {
+          padding: 4px 0 !important;
+        }
         .channel-sep {
-          font-size: 12px !important;
-          padding-left: 1px !important;
-          padding-right: 1px !important;
+          display: none !important;
         }
         .match-day {
           font-size: 17px !important;
