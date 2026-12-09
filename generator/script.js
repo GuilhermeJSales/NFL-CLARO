@@ -331,7 +331,7 @@ function gameRows(publicMode = false) {
       </tr>`;
     });
   });
-  html += `<tr><td colspan="5" height="51" style="height: 51px; line-height: 51px; font-size: 1px">&nbsp;</td></tr>`;
+  html += `<tr><td colspan="5" style="padding: 0 0 40px; line-height: 1px; font-size: 1px">&nbsp;</td></tr>`;
   return html;
 }
 
@@ -392,7 +392,7 @@ function getMeasureFrame() {
 function estimateVmlHeight() {
   const dayCount = state.days.length;
   const matchCount = state.days.reduce((sum, day) => sum + day.matches.length, 0);
-  return Math.round(142 + dayCount * 40 + matchCount * 88 + 51);
+  return Math.round(142 + dayCount * 40 + matchCount * 88 + 40);
 }
 
 function applyVmlHeight(html, heightPx) {
