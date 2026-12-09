@@ -225,27 +225,18 @@
         margin-right: auto !important;
       }
 
-      .preview-channel-layout .channel-pair,
-      .preview-channel-layout .channel-pair tbody,
-      .preview-channel-layout .channel-pair tr,
-      .preview-channel-layout .channel-pair-cell,
-      .preview-channel-layout .channel-grid,
-      .preview-channel-layout .channel-grid tbody,
-      .preview-channel-layout .channel-grid tr,
-      .preview-channel-layout .channel-grid-cell {
+      .preview-channel-layout .channel-stack,
+      .preview-channel-layout .channel-stack tbody,
+      .preview-channel-layout .channel-stack tr,
+      .preview-channel-layout .channel-stack-cell {
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
         text-align: center !important;
       }
 
-      .preview-channel-layout .channel-pair-cell,
-      .preview-channel-layout .channel-grid-cell {
+      .preview-channel-layout .channel-stack-cell {
         padding: 4px 0 !important;
-      }
-
-      .preview-channel-layout .channel-sep {
-        display: none !important;
       }
 
       /* MOBILE STYLES */
@@ -760,25 +751,17 @@
           margin-left: auto !important;
           margin-right: auto !important;
         }
-        .channel-pair,
-        .channel-pair tbody,
-        .channel-pair tr,
-        .channel-pair-cell,
-        .channel-grid,
-        .channel-grid tbody,
-        .channel-grid tr,
-        .channel-grid-cell {
+        .channel-stack,
+        .channel-stack tbody,
+        .channel-stack tr,
+        .channel-stack-cell {
           display: block !important;
           width: 100% !important;
           max-width: 100% !important;
           text-align: center !important;
         }
-        .channel-pair-cell,
-        .channel-grid-cell {
+        .channel-stack-cell {
           padding: 4px 0 !important;
-        }
-        .channel-sep {
-          display: none !important;
         }
         .match-day {
           font-size: 17px !important;
@@ -1022,15 +1005,14 @@
                                 </td>
                                 <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">22:20</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
-                                  <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+                                  <table class="channel-stack" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
-                                      <td width="70%" align="right">
+                                      <td class="channel-stack-cell" align="center">
                                         <img class="channel-logo" src="images/sportv2.png" width="96" height="26" alt="sportv2" style="display: block; width: 100%; max-width: 96px; height: auto" />
                                       </td>
-                                      <td width="6%" align="center" class="amx-bold" style="font-size: 15px; color: #ffffff">
-                                        /
-                                      </td>
-                                      <td width="24%" align="left">
+                                    </tr>
+                                    <tr>
+                                      <td class="channel-stack-cell" align="center">
                                         <img class="channel-logo" src="images/getv.png" width="30" height="28" alt="ge tv" style="display: block; width: 100%; max-width: 30px; height: auto" />
                                       </td>
                                     </tr>

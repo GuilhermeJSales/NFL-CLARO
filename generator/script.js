@@ -273,46 +273,16 @@ function channelHtml(match, publicMode = false) {
     return imageTag(CHANNEL_MAP[name], name, "channel-logo", size.width, size.height, publicMode, "center");
   }
 
-  if (channels.length === 2) {
-    const [first, second] = channels;
-    const s1 = CHANNEL_SIZES[first];
-    const s2 = CHANNEL_SIZES[second];
-    const img1 = imageTag(CHANNEL_MAP[first], first, "channel-logo", s1.compactWidth, s1.compactHeight, publicMode, "center");
-    const img2 = imageTag(CHANNEL_MAP[second], second, "channel-logo", s2.compactWidth, s2.compactHeight, publicMode, "center");
-    return `<table class="channel-pair" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto">
-      <tr>
-        <td class="channel-pair-cell" align="center" valign="middle" style="padding: 2px 0">${img1}</td>
-        <td class="channel-sep amx-bold" align="center" valign="middle" style="padding: 2px 6px; font-size: 14px; color: #ffffff; line-height: 1">/</td>
-        <td class="channel-pair-cell" align="center" valign="middle" style="padding: 2px 0">${img2}</td>
-      </tr>
-    </table>`;
-  }
-
-  // Para 3 ou mais canais, distribui em grade equilibrada de 2 logos por linha
   const rows = [];
-  for (let i = 0; i < channels.length; i += 2) {
-    const pair = channels.slice(i, i + 2);
-    if (pair.length === 2) {
-      const [first, second] = pair;
-      const s1 = CHANNEL_SIZES[first];
-      const s2 = CHANNEL_SIZES[second];
-      const img1 = imageTag(CHANNEL_MAP[first], first, "channel-logo", s1.compactWidth, s1.compactHeight, publicMode, "center");
-      const img2 = imageTag(CHANNEL_MAP[second], second, "channel-logo", s2.compactWidth, s2.compactHeight, publicMode, "center");
-      rows.push(`<tr>
-        <td class="channel-grid-cell" width="50%" align="center" valign="middle" style="padding: 4px 4px">${img1}</td>
-        <td class="channel-grid-cell" width="50%" align="center" valign="middle" style="padding: 4px 4px">${img2}</td>
-      </tr>`);
-    } else {
-      const only = pair[0];
-      const s = CHANNEL_SIZES[only];
-      const img = imageTag(CHANNEL_MAP[only], only, "channel-logo", s.compactWidth, s.compactHeight, publicMode, "center");
-      rows.push(`<tr>
-        <td class="channel-grid-cell" colspan="2" align="center" valign="middle" style="padding: 4px 4px">${img}</td>
-      </tr>`);
-    }
+  for (const name of channels) {
+    const size = CHANNEL_SIZES[name];
+    const img = imageTag(CHANNEL_MAP[name], name, "channel-logo", size.compactWidth, size.compactHeight, publicMode, "center");
+    rows.push(`<tr>
+      <td class="channel-stack-cell" align="center" valign="middle" style="padding: 4px 4px">${img}</td>
+    </tr>`);
   }
 
-  return `<table class="channel-grid" align="center" width="180" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto; width: 180px; max-width: 100%">
+  return `<table class="channel-stack" align="center" width="180" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto; width: 180px; max-width: 100%">
     ${rows.join("")}
   </table>`;
 }
