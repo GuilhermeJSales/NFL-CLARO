@@ -85,18 +85,23 @@
       }
 
       .amx-normal {
-        font-family: var(--font-family-highlight), Arial, 'Helvetica Neue', sans-serif;
-        font-weight: var(--font-weight-regular);
+        font-family: var(--font-family-highlight, 'AMX'), Arial, 'Helvetica Neue', sans-serif;
+        font-weight: 400;
       }
 
       .amx-medium {
-        font-family: var(--font-family-highlight), Arial, 'Helvetica Neue', sans-serif;
-        font-weight: var(--font-weight-medium);
+        font-family: var(--font-family-highlight, 'AMX'), Arial, 'Helvetica Neue', sans-serif;
+        font-weight: 500;
       }
 
       .amx-bold {
-        font-family: var(--font-family-highlight), Arial, 'Helvetica Neue', sans-serif;
-        font-weight: var(--font-weight-bold);
+        font-family: var(--font-family-highlight, 'AMX'), Arial, 'Helvetica Neue', sans-serif;
+        font-weight: 700;
+      }
+
+      .amx-black {
+        font-family: var(--font-family-highlight, 'AMX'), Arial, 'Helvetica Neue', sans-serif;
+        font-weight: 900;
       }
 
       article,
@@ -767,8 +772,30 @@
         p,
         span,
         strong,
-        em {
+        em,
+        a,
+        div {
           font-family: Arial, Helvetica, sans-serif !important;
+        }
+
+        .amx-normal {
+          font-family: AMX, Arial, Helvetica, sans-serif !important;
+          font-weight: 400 !important;
+        }
+
+        .amx-medium {
+          font-family: AMX, Arial, Helvetica, sans-serif !important;
+          font-weight: 500 !important;
+        }
+
+        .amx-bold {
+          font-family: AMX, Arial, Helvetica, sans-serif !important;
+          font-weight: 700 !important;
+        }
+
+        .amx-black {
+          font-family: AMX, Arial, Helvetica, sans-serif !important;
+          font-weight: 900 !important;
         }
       </style>
     <![endif]-->
@@ -869,19 +896,17 @@
                         <tr>
                           <td
                             align="center"
-                            class="week-intro"
+                            class="week-intro amx-normal"
                             style="
                               padding: 34px 12px 49px;
                               color: #ffffff;
-                              font-family: Arial, Helvetica, sans-serif;
                               font-size: 22px;
                               line-height: 1.35;
                               text-align: center;
-                              font-weight: normal;
                             "
                           >
                             SAIBA ONDE ASSISTIR AOS JOGOS DA<br />
-                            <strong>SEMANA 12 DA NFL</strong> NA SUA <strong>Claro</strong>-tv+
+                            <strong class="amx-bold">SEMANA 12 DA NFL</strong> NA SUA <strong class="amx-bold">Claro</strong>-tv+
                           </td>
                         </tr>
                         <tr>
@@ -896,12 +921,11 @@
                                 width: 100%;
                                 border-collapse: collapse;
                                 color: #ffffff;
-                                font-family: Arial, Helvetica, sans-serif;
                               "
                             >
                               <tr>
                                 <td
-                                  class="match-day"
+                                  class="match-day amx-bold"
                                   colspan="5"
                                   bgcolor="#791410"
                                   style="
@@ -909,7 +933,6 @@
                                     color: #ffffff;
                                     font-size: 20px;
                                     line-height: 26px;
-                                    font-weight: bold;
                                   "
                                 >
                                   QUARTA - 25 / NOV
@@ -919,17 +942,17 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/packers.png" width="140" height="60" alt="Green Bay Packers" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/rams.png" width="140" height="60" alt="Los Angeles Rams" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">22:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">22:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/netflix.png" width="122" height="33" alt="Netflix" style="display: block; width: 100%; max-width: 122px; height: auto" />
                                 </td>
                               </tr>
                               <tr>
-                                <td class="match-day" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px; font-weight: bold">
+                                <td class="match-day amx-bold" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px">
                                   QUINTA - 26 / NOV
                                 </td>
                               </tr>
@@ -937,11 +960,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/bears.png" width="140" height="60" alt="Chicago Bears" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/lions.png" width="140" height="60" alt="Detroit Lions" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">15:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">15:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/sportv2.png" width="121" height="33" alt="sportv2" style="display: block; width: 100%; max-width: 121px; height: auto" />
                                 </td>
@@ -950,11 +973,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/eagles.png" width="140" height="60" alt="Philadelphia Eagles" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/cowboys.png" width="140" height="60" alt="Dallas Cowboys" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">18:30</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">18:30</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/sportv2.png" width="121" height="33" alt="sportv2" style="display: block; width: 100%; max-width: 121px; height: auto" />
                                 </td>
@@ -963,18 +986,18 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/chiefs.png" width="140" height="60" alt="Kansas City Chiefs" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/bills.png" width="140" height="60" alt="Buffalo Bills" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">22:20</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">22:20</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
                                       <td width="70%" align="right">
                                         <img class="channel-logo" src="images/sportv2.png" width="96" height="26" alt="sportv2" style="display: block; width: 100%; max-width: 96px; height: auto" />
                                       </td>
-                                      <td width="6%" align="center" style="font-size: 15px; font-weight: bold; color: #ffffff">
+                                      <td width="6%" align="center" class="amx-bold" style="font-size: 15px; color: #ffffff">
                                         /
                                       </td>
                                       <td width="24%" align="left">
@@ -985,7 +1008,7 @@
                                 </td>
                               </tr>
                               <tr>
-                                <td class="match-day" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px; font-weight: bold">
+                                <td class="match-day amx-bold" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px">
                                   SEXTA - 27 / NOV
                                 </td>
                               </tr>
@@ -993,17 +1016,17 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/broncos.png" width="140" height="60" alt="Denver Broncos" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/steelers.png" width="140" height="60" alt="Pittsburgh Steelers" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">17:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">17:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/prime.png" width="140" height="53" alt="Prime Video" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
                               </tr>
                               <tr>
-                                <td class="match-day" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px; font-weight: bold">
+                                <td class="match-day amx-bold" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px">
                                   DOMINGO - 29 / NOV
                                 </td>
                               </tr>
@@ -1011,11 +1034,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/orleans.png" width="140" height="60" alt="New Orleans Saints" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/bengals.png" width="140" height="60" alt="Cincinnati Bengals" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">15:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">15:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/sportv2.png" width="121" height="33" alt="sportv2" style="display: block; width: 100%; max-width: 121px; height: auto" />
                                 </td>
@@ -1024,11 +1047,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/falcons.png" width="140" height="60" alt="Atlanta Falcons" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/vikings.png" width="140" height="60" alt="Minnesota Vikings" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">15:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">15:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
@@ -1046,11 +1069,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/washington.png" width="140" height="60" alt="Washington" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/cardinals.png" width="140" height="60" alt="Arizona Cardinals" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">18:25</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">18:25</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/sportv2.png" width="121" height="33" alt="sportv2" style="display: block; width: 100%; max-width: 121px; height: auto" />
                                 </td>
@@ -1059,17 +1082,17 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/raiders.png" width="140" height="60" alt="Las Vegas Raiders" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/browns.png" width="140" height="60" alt="Cleveland Browns" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">22:20</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">22:20</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <img class="channel-logo" src="images/sportv2.png" width="121" height="33" alt="sportv2" style="display: block; width: 100%; max-width: 121px; height: auto" />
                                 </td>
                               </tr>
                               <tr>
-                                <td class="match-day" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px; font-weight: bold">
+                                <td class="match-day amx-bold" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px">
                                   SEGUNDA - 30 / NOV
                                 </td>
                               </tr>
@@ -1077,11 +1100,11 @@
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/panthers.png" width="140" height="60" alt="Carolina Panthers" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+                                <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
                                 <td class="match-team" width="25%" align="center" style="padding: 10px 4px">
                                   <img class="team-logo" src="images/bucanners.png" width="140" height="60" alt="Tampa Bay Buccaneers" style="display: block; width: 100%; max-width: 140px; height: auto" />
                                 </td>
-                                <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">17:00</td>
+                                <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">17:00</td>
                                 <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">
                                   <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>

@@ -282,7 +282,7 @@ function channelHtml(match, publicMode = false) {
     return `<table class="channel-pair" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto">
       <tr>
         <td class="channel-pair-cell" align="center" valign="middle" style="padding: 2px 0">${img1}</td>
-        <td class="channel-sep" align="center" valign="middle" style="padding: 2px 6px; font-size: 14px; font-weight: bold; color: #ffffff; line-height: 1">/</td>
+        <td class="channel-sep amx-bold" align="center" valign="middle" style="padding: 2px 6px; font-size: 14px; color: #ffffff; line-height: 1">/</td>
         <td class="channel-pair-cell" align="center" valign="middle" style="padding: 2px 0">${img2}</td>
       </tr>
     </table>`;
@@ -320,13 +320,13 @@ function channelHtml(match, publicMode = false) {
 function gameRows(publicMode = false) {
   let html = "";
   state.days.forEach(day => {
-    html += `<tr><td class="match-day" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px; font-weight: bold">${escapeHtml(`${day.name} - ${day.date.padStart(2, "0")} / ${day.month.toUpperCase()}`)}</td></tr>`;
+    html += `<tr><td class="match-day amx-bold" colspan="5" bgcolor="#791410" style="padding: 7px 20px; color: #ffffff; font-size: 20px; line-height: 26px">${escapeHtml(`${day.name} - ${day.date.padStart(2, "0")} / ${day.month.toUpperCase()}`)}</td></tr>`;
     day.matches.forEach(match => {
       html += `<tr>
         <td class="match-team" width="25%" align="center" style="padding: 10px 4px">${imageTag(TEAM_MAP[match.home], match.home, "team-logo", 140, 60, publicMode)}</td>
-        <td class="match-vs" width="5%" align="center" style="font-size: 18px; font-weight: bold">VS</td>
+        <td class="match-vs amx-bold" width="5%" align="center" style="font-size: 18px">VS</td>
         <td class="match-team" width="25%" align="center" style="padding: 10px 4px">${imageTag(TEAM_MAP[match.away], match.away, "team-logo", 140, 60, publicMode)}</td>
-        <td class="match-time" width="12%" align="center" style="font-size: 20px; font-weight: bold; white-space: nowrap">${escapeHtml(match.time)}</td>
+        <td class="match-time amx-bold" width="12%" align="center" style="font-size: 20px; white-space: nowrap">${escapeHtml(match.time)}</td>
         <td class="match-channel" width="33%" align="center" style="padding: 10px 4px">${channelHtml(match, publicMode)}</td>
       </tr>`;
     });
