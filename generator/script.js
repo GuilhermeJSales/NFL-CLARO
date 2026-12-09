@@ -357,6 +357,7 @@ async function loadTemplate() {
 
 function buildFromTemplate(template, publicMode = false) {
   const doc = new DOMParser().parseFromString(template, "text/html");
+  if (!publicMode) doc.body.classList.add("preview-channel-layout");
   const weekIntro = doc.querySelector(".week-intro");
   if (state.useCustomTitle) {
     if (weekIntro) {
